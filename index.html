@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>✨ 天选测试 · 宇宙为你揭晓答案</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts: 用于标题 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ========== 页面 1: 落地页 ========== -->
+    <section id="page-landing" class="page active">
+      <div class="stars-bg"></div>
+      <div class="landing-content">
+        <div class="logo-icon">🔮</div>
+        <h1 class="main-title">
+          <span class="title-line">1 元测你的</span>
+          <span class="title-highlight" id="rotating-title">天选城市</span>
+        </h1>
+        <p class="subtitle">宇宙已为你准备好答案，只需 1 元解锁</p>
+        <div class="divider-stars">✦ ✦ ✦</div>
+        <p class="intro-text">
+          每个人都有一座命定之城，一个天选伴侣，一份天赐职业。<br/>
+          塔罗 × 星座 × MBTI 三维解读，精准匹配你的灵魂归属。<br/>
+          <span class="highlight-text">已有 23,847 人完成测试 ✨</span>
+        </p>
+        <button class="btn-primary btn-glow" onclick="App.goToQuiz()">
+          ✨ 开始测试
+        </button>
+        <p class="trust-text">🔒 隐私安全 · 结果仅自己可见</p>
+      </div>
+    </section>
+
+    <!-- ========== 页面 2: 测试题 ========== -->
+    <section id="page-quiz" class="page">
+      <div class="quiz-header">
+        <button class="btn-back" onclick="App.goBack('page-landing')">←</button>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="step-text" id="step-text">1/5</span>
+      </div>
+
+      <div class="quiz-container">
+        <!-- 问题 1: 测试类型 -->
+        <div class="quiz-step active" id="step-1">
+          <div class="question-icon">🌌</div>
+          <h2 class="question-title">你想解锁哪个天选答案？</h2>
+          <div class="options-grid" id="test-type-options">
+            <button class="option-card" data-value="city" onclick="App.selectOption(this, 'testType')">
+              <span class="option-emoji">🏙️</span>
+              <span class="option-label">天选城市</span>
+              <span class="option-desc">找到你的命定之城</span>
+            </button>
+            <button class="option-card" data-value="partner" onclick="App.selectOption(this, 'testType')">
+              <span class="option-emoji">💕</span>
+              <span class="option-label">天选伴侣</span>
+              <span class="option-desc">ta 的样子已写好</span>
+            </button>
+            <button class="option-card" data-value="career" onclick="App.selectOption(this, 'testType')">
+              <span class="option-emoji">🚀</span>
+              <span class="option-label">天选职业</span>
+              <span class="option-desc">宇宙安排的事业</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 问题 2: 星座 -->
+        <div class="quiz-step" id="step-2">
+          <div class="question-icon">⭐</div>
+          <h2 class="question-title">你的星座是？</h2>
+          <div class="options-grid grid-4" id="zodiac-options">
+            <button class="option-pill" data-value="aries" onclick="App.selectOption(this, 'zodiac')">♈ 白羊座</button>
+            <button class="option-pill" data-value="taurus" onclick="App.selectOption(this, 'zodiac')">♉ 金牛座</button>
+            <button class="option-pill" data-value="gemini" onclick="App.selectOption(this, 'zodiac')">♊ 双子座</button>
+            <button class="option-pill" data-value="cancer" onclick="App.selectOption(this, 'zodiac')">♋ 巨蟹座</button>
+            <button class="option-pill" data-value="leo" onclick="App.selectOption(this, 'zodiac')">♌ 狮子座</button>
+            <button class="option-pill" data-value="virgo" onclick="App.selectOption(this, 'zodiac')">♍ 处女座</button>
+            <button class="option-pill" data-value="libra" onclick="App.selectOption(this, 'zodiac')">♎ 天秤座</button>
+            <button class="option-pill" data-value="scorpio" onclick="App.selectOption(this, 'zodiac')">♏ 天蝎座</button>
+            <button class="option-pill" data-value="sagittarius" onclick="App.selectOption(this, 'zodiac')">♐ 射手座</button>
+            <button class="option-pill" data-value="capricorn" onclick="App.selectOption(this, 'zodiac')">♑ 摩羯座</button>
+            <button class="option-pill" data-value="aquarius" onclick="App.selectOption(this, 'zodiac')">♒ 水瓶座</button>
+            <button class="option-pill" data-value="pisces" onclick="App.selectOption(this, 'zodiac')">♓ 双鱼座</button>
+          </div>
+        </div>
+
+        <!-- 问题 3: MBTI -->
+        <div class="quiz-step" id="step-3">
+          <div class="question-icon">🧠</div>
+          <h2 class="question-title">你的 MBTI 类型？</h2>
+          <p class="question-hint">不知道的话选最接近的～</p>
+          <div class="options-grid grid-4" id="mbti-options">
+            <button class="option-pill" data-value="INTJ" onclick="App.selectOption(this, 'mbti')">INTJ 建筑师</button>
+            <button class="option-pill" data-value="INTP" onclick="App.selectOption(this, 'mbti')">INTP 逻辑家</button>
+            <button class="option-pill" data-value="ENTJ" onclick="App.selectOption(this, 'mbti')">ENTJ 指挥官</button>
+            <button class="option-pill" data-value="ENTP" onclick="App.selectOption(this, 'mbti')">ENTP 辩论家</button>
+            <button class="option-pill" data-value="INFJ" onclick="App.selectOption(this, 'mbti')">INFJ 提倡者</button>
+            <button class="option-pill" data-value="INFP" onclick="App.selectOption(this, 'mbti')">INFP 调停者</button>
+            <button class="option-pill" data-value="ENFJ" onclick="App.selectOption(this, 'mbti')">ENFJ 主人公</button>
+            <button class="option-pill" data-value="ENFP" onclick="App.selectOption(this, 'mbti')">ENFP 竞选者</button>
+            <button class="option-pill" data-value="ISTJ" onclick="App.selectOption(this, 'mbti')">ISTJ 物流师</button>
+            <button class="option-pill" data-value="ISFJ" onclick="App.selectOption(this, 'mbti')">ISFJ 守卫者</button>
+            <button class="option-pill" data-value="ESTJ" onclick="App.selectOption(this, 'mbti')">ESTJ 总经理</button>
+            <button class="option-pill" data-value="ESFJ" onclick="App.selectOption(this, 'mbti')">ESFJ 执政官</button>
+            <button class="option-pill" data-value="ISTP" onclick="App.selectOption(this, 'mbti')">ISTP 鉴赏家</button>
+            <button class="option-pill" data-value="ISFP" onclick="App.selectOption(this, 'mbti')">ISFP 探险家</button>
+            <button class="option-pill" data-value="ESTP" onclick="App.selectOption(this, 'mbti')">ESTP 企业家</button>
+            <button class="option-pill" data-value="ESFP" onclick="App.selectOption(this, 'mbti')">ESFP 表演者</button>
+          </div>
+        </div>
+
+        <!-- 问题 4: 最近心情 -->
+        <div class="quiz-step" id="step-4">
+          <div class="question-icon">🌊</div>
+          <h2 class="question-title">最近的心情状态？</h2>
+          <div class="options-grid" id="mood-options">
+            <button class="option-card" data-value="peaceful" onclick="App.selectOption(this, 'mood')">
+              <span class="option-emoji">🌿</span>
+              <span class="option-label">平静如水</span>
+            </button>
+            <button class="option-card" data-value="excited" onclick="App.selectOption(this, 'mood')">
+              <span class="option-emoji">🔥</span>
+              <span class="option-label">热血沸腾</span>
+            </button>
+            <button class="option-card" data-value="confused" onclick="App.selectOption(this, 'mood')">
+              <span class="option-emoji">🌀</span>
+              <span class="option-label">迷茫困惑</span>
+            </button>
+            <button class="option-card" data-value="romantic" onclick="App.selectOption(this, 'mood')">
+              <span class="option-emoji">🌸</span>
+              <span class="option-label">浪漫多情</span>
+            </button>
+            <button class="option-card" data-value="ambitious" onclick="App.selectOption(this, 'mood')">
+              <span class="option-emoji">⚡</span>
+              <span class="option-label">野心勃勃</span>
+            </button>
+            <button class="option-card" data-value="nostalgic" onclick="App.selectOption(this, 'mood')">
+              <span class="option-emoji">🌙</span>
+              <span class="option-label">怀旧感伤</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 问题 5: 喜欢的颜色 -->
+        <div class="quiz-step" id="step-5">
+          <div class="question-icon">🎨</div>
+          <h2 class="question-title">挑选一个最吸引你的颜色</h2>
+          <div class="color-options" id="color-options">
+            <button class="color-circle" data-value="red" style="--clr: #FF6B6B" onclick="App.selectOption(this, 'color')">
+              <span class="color-name">赤红</span>
+            </button>
+            <button class="color-circle" data-value="orange" style="--clr: #FFA94D" onclick="App.selectOption(this, 'color')">
+              <span class="color-name">暖橘</span>
+            </button>
+            <button class="color-circle" data-value="blue" style="--clr: #74C0FC" onclick="App.selectOption(this, 'color')">
+              <span class="color-name">天蓝</span>
+            </button>
+            <button class="color-circle" data-value="purple" style="--clr: #B197FC" onclick="App.selectOption(this, 'color')">
+              <span class="color-name">梦紫</span>
+            </button>
+            <button class="color-circle" data-value="green" style="--clr: #69DB7C" onclick="App.selectOption(this, 'color')">
+              <span class="color-name">翠绿</span>
+            </button>
+            <button class="color-circle" data-value="pink" style="--clr: #F783AC" onclick="App.selectOption(this, 'color')">
+              <span class="color-name">樱粉</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 页面 3: 支付页 ========== -->
+    <section id="page-payment" class="page">
+      <div class="payment-content">
+        <div class="payment-card">
+          <div class="payment-icon">🔮</div>
+          <h2 class="payment-title">你的答案已经生成</h2>
+          <p class="payment-subtitle">宇宙正在为你编织专属剧本……</p>
+          <div class="payment-divider"></div>
+          <div class="payment-price">
+            <span class="price-label">解锁费用</span>
+            <span class="price-value">¥ 1.00</span>
+          </div>
+          <div class="payment-features">
+            <div class="feature-item">✦ 专属多维度解读报告</div>
+            <div class="feature-item">✦ AI 生成个性化文案</div>
+            <div class="feature-item">✦ 精美结果卡可分享保存</div>
+          </div>
+          <button class="btn-primary btn-pay" onclick="App.handlePayment()">
+            <span class="wechat-icon">💚</span> 微信支付 ¥1.00
+          </button>
+          <p class="payment-tip">测试结果仅供娱乐参考 · 支付安全有保障</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 页面 4: 解锁动画 ========== -->
+    <section id="page-loading" class="page">
+      <div class="loading-content">
+        <div class="crystal-ball">
+          <div class="crystal-glow"></div>
+          🔮
+        </div>
+        <h2 class="loading-title">宇宙正在为你解码……</h2>
+        <div class="loading-steps">
+          <div class="load-step" id="load-step-1">✦ 读取星座能量场…</div>
+          <div class="load-step" id="load-step-2">✦ 匹配 MBTI 灵魂频率…</div>
+          <div class="load-step" id="load-step-3">✦ 解析色彩命运线…</div>
+          <div class="load-step" id="load-step-4">✦ 生成你的专属答案…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 页面 5: 结果页 ========== -->
+    <section id="page-result" class="page">
+      <div class="result-content">
+        <div class="result-card" id="result-card">
+          <div class="result-badge" id="result-badge">天选城市</div>
+          <div class="result-image-wrapper">
+            <img id="result-image" class="result-image" src="" alt="结果图片" />
+            <div class="result-image-overlay"></div>
+          </div>
+          <div class="result-text-area">
+            <h1 class="result-main-title" id="result-main-title">你的天选城市是</h1>
+            <h2 class="result-answer" id="result-answer">「东京」</h2>
+            <div class="result-tags" id="result-tags"></div>
+            <p class="result-description" id="result-description"></p>
+            <div class="result-fortune">
+              <p class="fortune-text" id="fortune-text"></p>
+            </div>
+          </div>
+          <div class="result-watermark">✨ 天选测试 · 宇宙已为你安排好一切 ✨</div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-share" onclick="App.shareResult()">
+            📤 保存/分享结果图
+          </button>
+          <button class="btn-secondary" onclick="App.retake()">
+            🔄 再测一次（解锁其他类型）
+          </button>
+          <button class="btn-link" onclick="App.goToLanding()">
+            返回首页
+          </button>
+        </div>
+
+        <div class="social-proof">
+          <p>🔥 今日已有 <span id="today-count">1,283</span> 人完成测试</p>
+          <p class="small-text">长按保存图片 → 发小红书 → 接好运 🍀</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- html2canvas for screenshot -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
